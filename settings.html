@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>GitGud.ai - Settings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      padding: 0;
+      margin: 0;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #e6edf3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtitle {
+      color: #7d8590;
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #e6edf3;
+      font-size: 14px;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #e6edf3;
+      font-size: 14px;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      transition: border-color 0.2s ease;
+    }
+
+    input[type="password"]:focus {
+      outline: none;
+      border-color: #1f6feb;
+      box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.1);
+    }
+
+    .help-text {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #7d8590;
+      line-height: 1.5;
+    }
+
+    .help-text a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .help-text a:hover {
+      text-decoration: underline;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #238636;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      background: #2ea043;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.secondary {
+      background: #21262d;
+      border: 1px solid #30363d;
+    }
+
+    button.secondary:hover {
+      background: #30363d;
+      border-color: #484f58;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .status.success {
+      background: rgba(35, 134, 54, 0.1);
+      border: 1px solid #238636;
+      color: #3fb950;
+    }
+
+    .status.error {
+      background: rgba(218, 54, 51, 0.1);
+      border: 1px solid #da3633;
+      color: #f85149;
+    }
+
+    .status.info {
+      background: rgba(56, 139, 253, 0.1);
+      border: 1px solid #388bfd;
+      color: #58a6ff;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🤖 GitGud Settings</h1>
+    <p class="subtitle">Configure your review extension</p>
+
+    <div class="card">
+      <div class="form-group">
+        <label for="api-key">HuggingFace API Key</label>
+        <input type="password" id="api-key" placeholder="hf_xxxxxxxxxxxxxxxxxxxx">
+        <div class="help-text">
+          Get your free API key from <a href="https://huggingface.co/settings/tokens" target="_blank">HuggingFace Settings</a>.
+          The API key is stored locally and never shared.
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button id="save-btn">💾 Save API Key</button>
+        <button id="validate-btn" class="secondary">✓ Validate API Key</button>
+      </div>
+
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+
+</html>

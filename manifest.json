@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "GitGud.ai",
+  "version": "1.0.1",
+  "description": "AI-powered code reviews for GitHub Pull Requests",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "sidePanel",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://*.github.com/*",
+    "https://*.huggingface.co/*",
+    "https://router.huggingface.co/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/*/pull/*",
+        "https://github.com/*/*/compare/*"
+      ],
+      "js": [
+        "huggingface.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "GitGud.ai",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "settings.html",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "sidepanel.html",
+        "sidepanel.css"
+      ],
+      "matches": [
+        "https://github.com/*"
+      ]
+    }
+  ]
+}

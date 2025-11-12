@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+
+<body>
+  <div class="container">
+      <div class="header">
+        <h1>🤖 GitGud.ai</h1>
+        <div class="controls">
+          <button id="export-btn" class="btn btn-secondary" title="Export Review" style="display: none;">📥 Export</button>
+          <button id="settings-btn" class="btn btn-secondary" title="Settings">⚙️</button>
+          <button id="refresh-btn" class="btn btn-secondary" title="Refresh">↻</button>
+          <button id="review-btn" class="btn">Start Review</button>
+        </div>
+      </div>
+
+    <div class="content">
+      <div id="empty-state" class="empty-state">
+        <h3>No Review Yet</h3>
+        <p>Click "Start Review" to analyze this pull request</p>
+      </div>
+
+      <div id="loading-state" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Analyzing code changes...</p>
+        <div class="loading-details">
+          <div class="loading-step">🔍 Extracting code changes</div>
+          <div class="loading-step">🤖 Analyzing patterns</div>
+          <div class="loading-step">📊 Generating insights</div>
+        </div>
+      </div>
+
+      <div id="review-results" class="hidden">
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+          <button class="tab-btn" data-tab="suggestions">💡 Suggestions</button>
+          <button class="tab-btn" data-tab="files">📁 Files</button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overview-tab" class="tab-content active">
+          <!-- File Recommendations -->
+          <div class="review-section">
+            <h2>🎯 Priority Actions</h2>
+            <div class="section-subtitle">Sorted by priority and impact</div>
+            <div id="file-recommendations" class="file-recommendations"></div>
+          </div>
+
+          <!-- Quality & Risk Assessment -->
+          <div class="review-section">
+            <div class="quality-risk-container">
+              <div class="quality-score-card">
+                <div class="score-header">
+                  <span class="score-icon">🏆</span>
+                  <span class="score-label">Quality Score</span>
+                </div>
+                <div class="score-value" id="quality-score">-</div>
+                <div class="score-progress">
+                  <div class="progress-bar">
+                    <div id="quality-progress" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="risk-assessment-card">
+                <div class="risk-header">
+                  <span class="risk-icon" id="risk-icon">⚪</span>
+                  <span class="risk-label">Risk Level</span>
+                </div>
+                <div class="risk-value" id="risk-level">-</div>
+                <div class="risk-description" id="risk-description">Assessing code quality</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Time Estimates -->
+          <div class="review-section">
+            <h2>⏱️ Time Estimates</h2>
+            <div class="time-estimates">
+              <div class="time-estimate-card">
+                <div class="time-icon">👀</div>
+                <div class="time-value" id="review-time">-</div>
+                <div class="time-label">Code Review</div>
+              </div>
+              <div class="time-estimate-card">
+                <div class="time-icon">🔧</div>
+                <div class="time-value" id="fix-time">-</div>
+                <div class="time-label">Estimated Fixes</div>
+              </div>
+              <div class="time-estimate-card">
+                <div class="time-icon">⏰</div>
+                <div class="time-value" id="total-time">-</div>
+                <div class="time-label">Total Time</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Metrics -->
+          <div class="review-section">
+            <h2>📈 Key Metrics</h2>
+            <div class="metrics-enhanced">
+              <div class="metric-card">
+                <div class="metric-icon">📁</div>
+                <div class="metric-value" id="files-count">0</div>
+                <div class="metric-label">Files Changed</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-icon">💡</div>
+                <div class="metric-value" id="suggestions-count">0</div>
+                <div class="metric-label">Total Suggestions</div>
+              </div>
+              <div class="metric-card critical">
+                <div class="metric-icon">⚠️</div>
+                <div class="metric-value" id="critical-count">0</div>
+                <div class="metric-label">Critical Issues</div>
+              </div>
+              <div class="metric-card warning">
+                <div class="metric-icon">🔧</div>
+                <div class="metric-value" id="improvement-count">0</div>
+                <div class="metric-label">Improvements</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div class="review-section">
+            <h2>📋 Executive Summary</h2>
+            <div id="summary-content" class="summary-content"></div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="review-section">
+            <h2>📊 Category Breakdown</h2>
+            <div id="quick-stats" class="quick-stats"></div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="review-section">
+            <h2>⚡ Quick Actions</h2>
+            <div class="quick-actions">
+              <button class="action-btn-quick" id="focus-critical-btn" title="Focus on critical issues">
+                <span class="action-icon">🔴</span>
+                <span class="action-label">Focus Critical</span>
+              </button>
+              <button class="action-btn-quick" id="view-all-files-btn" title="View all changed files">
+                <span class="action-icon">📁</span>
+                <span class="action-label">View All Files</span>
+              </button>
+              <button class="action-btn-quick" id="export-review-btn" title="Export review as markdown">
+                <span class="action-icon">💾</span>
+                <span class="action-label">Export Review</span>
+              </button>
+              <button class="action-btn-quick" id="copy-summary-btn" title="Copy summary to clipboard">
+                <span class="action-icon">📋</span>
+                <span class="action-label">Copy Summary</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Suggestions Tab -->
+        <div id="suggestions-tab" class="tab-content">
+          <div class="suggestions-header">
+            <div class="suggestions-filter">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="critical">Critical</button>
+              <button class="filter-btn" data-filter="improvement">Improvements</button>
+              <button class="filter-btn" data-filter="positive">Positive</button>
+            </div>
+            <div class="suggestions-stats">
+              <span id="filtered-count">0</span> of <span id="total-count">0</span> suggestions
+            </div>
+          </div>
+          <div class="suggestions-actions">
+            <button class="action-btn-small" id="sort-priority-btn">
+              Sort by Priority
+            </button>
+            <button class="action-btn-small" id="sort-file-btn">
+              Sort by File
+            </button>
+            <button class="action-btn-small" id="expand-all-btn">
+              Expand All
+            </button>
+            <button class="action-btn-small" id="collapse-all-btn">
+              Collapse All
+            </button>
+          </div>
+          <div id="suggestions-list" class="suggestions-container"></div>
+        </div>
+
+        <!-- Files Tab -->
+        <div id="files-tab" class="tab-content">
+          <div class="files-header">
+            <div class="files-search">
+              <input type="text" id="files-search" placeholder="Search files..." class="search-input">
+            </div>
+            <div class="files-stats">
+              <span id="visible-files-count">0</span> of <span id="total-files-count">0</span> files
+            </div>
+          </div>
+          <div class="files-actions">
+            <button class="action-btn-small" id="sort-name-btn">
+              Sort by Name
+            </button>
+            <button class="action-btn-small" id="sort-changes-btn">
+              Sort by Changes
+            </button>
+            <button class="action-btn-small" id="expand-files-btn">
+              Expand All
+            </button>
+            <button class="action-btn-small" id="collapse-files-btn">
+              Collapse All
+            </button>
+          </div>
+          <div id="files-list" class="files-list-compact"></div>
+        </div>
+
+      </div>
+
+      <div id="error-state" class="empty-state hidden">
+        <h3>❌ Review Failed</h3>
+        <p id="error-message">Something went wrong</p>
+        <button id="retry-btn" class="btn" style="margin-top: 12px;">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+
+</html>
